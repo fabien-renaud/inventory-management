@@ -1,7 +1,7 @@
 <template>
   <div class="backlog">
     <div class="page-header">
-      <h2>Backlog Management</h2>
+      <h2>Backlog management</h2>
       <p>Track and resolve inventory shortages</p>
     </div>
 
@@ -10,43 +10,41 @@
     <div v-else>
       <div class="stats-grid">
         <div class="stat-card danger">
-          <div class="stat-label">High Priority</div>
+          <div class="stat-label">High priority</div>
           <div class="stat-value">{{ getBacklogByPriority('high').length }}</div>
         </div>
         <div class="stat-card warning">
-          <div class="stat-label">Medium Priority</div>
+          <div class="stat-label">Medium priority</div>
           <div class="stat-value">{{ getBacklogByPriority('medium').length }}</div>
         </div>
         <div class="stat-card info">
-          <div class="stat-label">Low Priority</div>
+          <div class="stat-label">Low priority</div>
           <div class="stat-value">{{ getBacklogByPriority('low').length }}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Total Backlog Items</div>
+          <div class="stat-label">Total backlog items</div>
           <div class="stat-value">{{ backlogItems.length }}</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">Backlog Items</h3>
+          <h3 class="card-title">Backlog items</h3>
         </div>
-        <div v-if="backlogItems.length === 0" style="padding: 3rem; text-align: center;">
-          <p style="font-size: 1.125rem; color: #10b981; font-weight: 600;">
-            ✓ No backlog items - all orders can be fulfilled!
-          </p>
+        <div v-if="backlogItems.length === 0" class="empty-state">
+          <p>No backlog items - all orders can be fulfilled!</p>
         </div>
         <div v-else class="table-container">
-          <table>
+          <table class="backlog-table">
             <thead>
               <tr>
                 <th>Order ID</th>
                 <th>SKU</th>
-                <th>Item Name</th>
-                <th>Quantity Needed</th>
-                <th>Quantity Available</th>
+                <th>Item name</th>
+                <th>Quantity needed</th>
+                <th>Quantity available</th>
                 <th>Shortage</th>
-                <th>Days Delayed</th>
+                <th>Days delayed</th>
                 <th>Priority</th>
               </tr>
             </thead>
@@ -63,12 +61,12 @@
                   </span>
                 </td>
                 <td>
-                  <span :style="{ color: item.days_delayed > 7 ? '#ef4444' : '#f59e0b' }">
+                  <span :class="item.days_delayed > 7 ? 'delay-severe' : 'delay-moderate'">
                     {{ item.days_delayed }} days
                   </span>
                 </td>
                 <td>
-                  <span :class="['badge', item.priority]">
+                  <span :class="['badge', 'priority-badge', item.priority]">
                     {{ item.priority }}
                   </span>
                 </td>
@@ -150,3 +148,24 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.empty-state {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.backlog-table {
+  min-width: 48rem;
+}
+
+.delay-severe { color: var(--color-danger); }
+.delay-moderate { color: var(--color-warning); }
+
+.priority-badge {
+  text-transform: capitalize;
+}
+</style>
