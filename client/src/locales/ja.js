@@ -6,8 +6,25 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
+    reports: 'レポート',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
+  },
+
+  // Sidebar
+  sidebar: {
+    navigation: 'メインナビゲーション',
+    collapse: 'サイドバーを折りたたむ',
+    expand: 'サイドバーを展開',
+    openMenu: 'メニューを開く',
+    closeMenu: 'メニューを閉じる'
+  },
+
+  // Theme
+  theme: {
+    switchToLight: 'ライトモード',
+    switchToDark: 'ダークモード'
   },
 
   // Dashboard
@@ -112,7 +129,12 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submittedOrders: '発注済みの補充注文',
+    noSubmittedOrders: '補充注文はまだありません。',
+    submittedLoadError: '補充注文の読み込みに失敗しました',
+    leadTimeDays: '{count}日',
     table: {
+      leadTime: 'リードタイム',
       orderNumber: '注文番号',
       orderId: '注文ID',
       orderDate: '注文日',
@@ -188,6 +210,60 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '需要予測と予算に基づく補充注文の提案',
+    budget: '利用可能な予算',
+    recommendation: '推奨注文',
+    orderTotal: '注文合計',
+    remainingBudget: '予算残高',
+    orderLeadTime: '注文リードタイム',
+    days: '{count}日',
+    partial: '一部充足',
+    empty: 'この予算で補充できる品目はありません。',
+    placeOrder: '発注する',
+    placingOrder: '発注中...',
+    orderPlaced: '注文 {orderNumber} を送信しました。',
+    viewOrders: '注文を見る',
+    loadError: '需要予測の読み込みに失敗しました',
+    submitError: '発注に失敗しました',
+    table: {
+      item: '品目',
+      sku: 'SKU',
+      trend: 'トレンド',
+      demandGap: '需要ギャップ',
+      quantity: '数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム'
+    }
+  },
+
+  // Purchase orders
+  purchaseOrder: {
+    createTitle: '発注書を作成',
+    viewTitle: '発注書',
+    sku: 'SKU',
+    id: '発注番号',
+    status: 'ステータス',
+    submitted: '提出済み',
+    supplierName: '仕入先名',
+    quantity: '数量',
+    unitCost: '単価',
+    unitCostUsd: '単価（USD）',
+    totalCost: '合計金額',
+    createdDate: '作成日',
+    expectedDeliveryDate: '納品予定日',
+    notes: '備考',
+    submit: '発注書を作成',
+    submitting: '作成中...',
+    createError: '発注書を作成できませんでした。もう一度お試しください。',
+    alreadyExists: 'この品目の発注書は既に存在します。',
+    loadError: '発注書を読み込めませんでした。',
+    notFound: 'この品目の発注書は見つかりません。'
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -206,7 +282,8 @@ export default {
     backordered: 'バックオーダー',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
-    adequate: '適量'
+    adequate: '適量',
+    submitted: '発注済み'
   },
 
   // Trends
@@ -359,7 +436,14 @@ export default {
     '48V DC Power Supply Unit': '48V DC電源ユニット',
     'USB-C PD 100W Power Supply': 'USB-C PD 100W電源',
     'Battery Backup Power Supply': 'バッテリバックアップ電源',
-    'Adjustable Bench Power Supply': '可変ベンチ電源'
+    'Adjustable Bench Power Supply': '可変ベンチ電源',
+    'Industrial Widget Type A': '産業用ウィジェット タイプA',
+    'Steel Bearing Assembly': '鋼製ベアリングアセンブリ',
+    'High-Temperature Gasket': '耐熱ガスケット',
+    'Electric Motor 5HP': '電動モーター5馬力',
+    'Oil Filter Cartridge': 'オイルフィルターカートリッジ',
+    'Pressure Relief Valve': '圧力逃し弁',
+    'Logic Controller Board': 'ロジックコントローラ基板'
   },
 
   // Customer Names

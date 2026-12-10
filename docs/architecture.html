@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture - Factory Inventory Management System</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#fff; --blue:#2563eb; --amber:#b45309; --amber-bg:#fffbeb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:15px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1040px; margin:0 auto; padding:40px 24px 64px; }
+  h1 { font-size:28px; letter-spacing:-.02em; }
+  h2 { font-size:18px; margin:40px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  h3 { font-size:14px; margin-bottom:6px; }
+  p.lead, .note { color:var(--muted); }
+  code { font:13px ui-monospace, SFMono-Regular, Menlo, monospace; background:#f1f5f9; padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; min-width:0; }
+  .tier { border-top:3px solid var(--blue); }
+  .tier header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .tier header span { color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; }
+  .box { border:1px solid var(--line); border-radius:6px; padding:12px; background:var(--bg); font-size:13px; min-width:0; }
+  .link { text-align:center; color:var(--muted); font-size:13px; padding:10px 0; }
+  .link b { display:block; color:var(--blue); font-size:18px; line-height:1.2; }
+  .scroll { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:0; }
+  ol.flow { list-style:none; counter-reset:step; }
+  ol.flow li { counter-increment:step; position:relative; padding:0 0 16px 40px; }
+  ol.flow li::before { content:counter(step); position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px; display:grid; place-items:center; }
+  ol.flow li:not(:last-child)::after { content:""; position:absolute; left:12px; top:30px; bottom:4px; width:2px; background:var(--line); }
+  .warn { background:var(--amber-bg); border:1px solid #fde68a; border-radius:8px; padding:16px 16px 16px 34px; }
+  .warn li { margin-bottom:6px; }
+  .warn li::marker { color:var(--amber); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Factory Inventory Management System</h1>
+  <p class="lead">A two-tier demo application: a Vue 3 single-page app over a FastAPI REST service, with data held in memory from JSON files. There is no database and no real authentication.</p>
+
+  <h2>System architecture</h2>
+
+  <section class="card tier">
+    <header><h3>Client &mdash; Vue 3 single-page app</h3><span><code>client/</code> &middot; Vite dev server on port 3000</span></header>
+    <div class="grid">
+      <div class="box"><h3>Views (routed)</h3>Dashboard, Inventory, Orders, Spending, Demand, Reports<br><code>src/views/</code></div>
+      <div class="box"><h3>Components</h3>FilterBar, profile menu, language switcher, detail and task modals<br><code>src/components/</code></div>
+      <div class="box"><h3>Shared state</h3><code>useFilters</code> (4 global filters), <code>useI18n</code> (en / ja, USD / JPY), <code>useAuth</code> (mock user)</div>
+      <div class="box"><h3>API client</h3>Axios wrapper that turns filters into query parameters<br><code>src/api.js</code></div>
+    </div>
+  </section>
+
+  <div class="link"><b>&darr;&uarr;</b>HTTP / JSON &middot; <code>http://localhost:8001/api</code> &middot; CORS open to all origins</div>
+
+  <section class="card tier">
+    <header><h3>Server &mdash; FastAPI</h3><span><code>server/</code> &middot; Uvicorn on port 8001 &middot; interactive docs at <code>/docs</code></span></header>
+    <div class="grid">
+      <div class="box"><h3>Routes</h3>Read-only GET endpoints<br><code>main.py</code></div>
+      <div class="box"><h3>Filtering and aggregation</h3><code>apply_filters</code>, <code>filter_by_month</code>, dashboard and report rollups</div>
+      <div class="box"><h3>Validation</h3>Pydantic response models for inventory, orders, demand and backlog</div>
+      <div class="box"><h3>Data loader</h3>Reads every JSON file once, at import time<br><code>mock_data.py</code></div>
+    </div>
+  </section>
+
+  <div class="link"><b>&uarr;</b>Loaded at startup; restart the server to pick up edits</div>
+
+  <section class="card tier">
+    <header><h3>Data &mdash; JSON files</h3><span><code>server/data/</code></span></header>
+    <div class="grid">
+      <div class="box"><h3>Operations</h3><code>orders.json</code> (250, calendar 2025)<br><code>inventory.json</code> (32)</div>
+      <div class="box"><h3>Planning</h3><code>demand_forecasts.json</code> (9)<br><code>backlog_items.json</code> (4)<br><code>purchase_orders.json</code> (empty)</div>
+      <div class="box"><h3>Finance</h3><code>spending.json</code><br><code>transactions.json</code> (56)</div>
+    </div>
+  </section>
+
+  <h2>Tech stack</h2>
+  <div class="scroll"><table>
+    <tr><th>Layer</th><th>Technology</th><th>Notes</th></tr>
+    <tr><td>UI</td><td>Vue ^3.4, Vue Router ^4.3</td><td>Composition API; custom SVG charts and CSS Grid, no UI library</td></tr>
+    <tr><td>HTTP client</td><td>Axios ^1.6</td><td>Base URL hard-coded to localhost</td></tr>
+    <tr><td>Build</td><td>Vite ^8, <code>@vitejs/plugin-vue</code> ^6</td><td>Node ^20.19 or &ge;22.12; public npm registry pinned</td></tr>
+    <tr><td>API</td><td>Python &ge;3.11, FastAPI &ge;0.110, Uvicorn &ge;0.24</td><td>Managed with <code>uv</code></td></tr>
+    <tr><td>Validation</td><td>Pydantic &ge;2.5</td><td></td></tr>
+    <tr><td>Tests</td><td>pytest, FastAPI TestClient (httpx)</td><td>40 test functions in <code>tests/backend/</code>; no frontend tests</td></tr>
+    <tr><td>Tooling</td><td><code>scripts/start.sh</code>, <code>scripts/stop.sh</code></td><td>MCP servers for Playwright and GitHub in <code>.mcp.json</code></td></tr>
+  </table></div>
+
+  <h2>Data flow</h2>
+  <div class="card">
+    <ol class="flow">
+      <li><b>Select.</b> The user changes Time Period, Warehouse, Category or Order Status in <code>FilterBar</code>, which writes to the shared refs in <code>useFilters</code>.</li>
+      <li><b>React.</b> The active view watches the filters it supports and reloads its data.</li>
+      <li><b>Request.</b> <code>api.js</code> omits any value set to <code>all</code> and sends the rest, for example <code>GET /api/orders?warehouse=Tokyo&amp;month=Q1-2025</code>.</li>
+      <li><b>Filter.</b> FastAPI filters the in-memory lists; quarters expand to their three months.</li>
+      <li><b>Validate.</b> Pydantic models shape the response where one is declared.</li>
+      <li><b>Render.</b> The view stores raw data in refs; computed properties derive totals and chart series.</li>
+    </ol>
+  </div>
+
+  <h2>Which filters apply where</h2>
+  <div class="scroll"><table>
+    <tr><th>View</th><th>Route</th><th>Endpoints</th><th>Filters honoured</th></tr>
+    <tr><td>Dashboard</td><td><code>/</code></td><td>dashboard/summary, orders, inventory, backlog</td><td>All four</td></tr>
+    <tr><td>Inventory</td><td><code>/inventory</code></td><td>inventory</td><td>Warehouse, category</td></tr>
+    <tr><td>Orders</td><td><code>/orders</code></td><td>orders</td><td>All four</td></tr>
+    <tr><td>Spending</td><td><code>/spending</code></td><td>spending/*, orders</td><td>Time period only, applied in the browser</td></tr>
+    <tr><td>Demand</td><td><code>/demand</code></td><td>demand, inventory</td><td>Warehouse, category (matched through inventory)</td></tr>
+    <tr><td>Reports</td><td><code>/reports</code></td><td>reports/quarterly, reports/monthly-trends</td><td>None</td></tr>
+  </table></div>
+
+  <h2>API reference</h2>
+  <div class="scroll"><table>
+    <tr><th>GET endpoint</th><th>Query parameters</th></tr>
+    <tr><td><code>/api/inventory</code>, <code>/api/inventory/{id}</code></td><td>List: warehouse, category</td></tr>
+    <tr><td><code>/api/orders</code>, <code>/api/orders/{id}</code></td><td>List: warehouse, category, status, month</td></tr>
+    <tr><td><code>/api/dashboard/summary</code></td><td>warehouse, category, status, month</td></tr>
+    <tr><td><code>/api/demand</code>, <code>/api/backlog</code></td><td>None</td></tr>
+    <tr><td><code>/api/spending/{summary | monthly | categories | transactions}</code></td><td>None</td></tr>
+    <tr><td><code>/api/reports/{quarterly | monthly-trends}</code></td><td>None</td></tr>
+  </table></div>
+
+  <h2>Gaps found in the code</h2>
+  <ul class="warn">
+    <li><b>Missing task endpoints.</b> <code>api.js</code> calls <code>/api/tasks</code> and <code>App.vue</code> loads it on mount, but the server has no such route. Loading and adding tasks fail; only the mock tasks from <code>useAuth</code> appear.</li>
+    <li><b>Missing purchase order endpoints.</b> <code>api.js</code> defines calls to <code>/api/purchase-orders</code>; the server has the Pydantic models but no routes.</li>
+    <li><b>Unrouted view.</b> <code>views/Backlog.vue</code> exists but is not registered in <code>main.js</code>.</li>
+    <li><b>API client bypassed.</b> <code>Reports.vue</code> calls Axios directly with hard-coded URLs.</li>
+  </ul>
+
+  <p class="note" style="margin-top:32px">Derived from the source on branch <code>new_features</code>, 10 December 2026. Static reading only; the application was not run.</p>
+</main>
+</body>
+</html>

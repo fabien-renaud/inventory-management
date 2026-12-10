@@ -6,8 +6,25 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
+    reports: 'Reports',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
+  },
+
+  // Sidebar
+  sidebar: {
+    navigation: 'Main navigation',
+    collapse: 'Collapse sidebar',
+    expand: 'Expand sidebar',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu'
+  },
+
+  // Theme
+  theme: {
+    switchToLight: 'Light mode',
+    switchToDark: 'Dark mode'
   },
 
   // Dashboard
@@ -112,7 +129,12 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: 'Submitted Orders',
+    noSubmittedOrders: 'No restocking orders have been submitted yet.',
+    submittedLoadError: 'Failed to load submitted orders',
+    leadTimeDays: '{count} days',
     table: {
+      leadTime: 'Lead Time',
       orderNumber: 'Order Number',
       orderId: 'Order ID',
       orderDate: 'Order Date',
@@ -188,6 +210,60 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Recommend a restocking order from forecasted demand and an available budget',
+    budget: 'Available Budget',
+    recommendation: 'Recommended Order',
+    orderTotal: 'Order Total',
+    remainingBudget: 'Remaining Budget',
+    orderLeadTime: 'Order Lead Time',
+    days: '{count} days',
+    partial: 'Partial',
+    empty: 'No items can be restocked with this budget.',
+    placeOrder: 'Place Order',
+    placingOrder: 'Placing Order...',
+    orderPlaced: 'Order {orderNumber} has been submitted.',
+    viewOrders: 'View orders',
+    loadError: 'Failed to load demand forecasts',
+    submitError: 'Failed to place order',
+    table: {
+      item: 'Item',
+      sku: 'SKU',
+      trend: 'Trend',
+      demandGap: 'Demand Gap',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time'
+    }
+  },
+
+  // Purchase orders
+  purchaseOrder: {
+    createTitle: 'Create purchase order',
+    viewTitle: 'Purchase order',
+    sku: 'SKU',
+    id: 'PO number',
+    status: 'Status',
+    submitted: 'Submitted',
+    supplierName: 'Supplier name',
+    quantity: 'Quantity',
+    unitCost: 'Unit cost',
+    unitCostUsd: 'Unit cost (USD)',
+    totalCost: 'Total cost',
+    createdDate: 'Created date',
+    expectedDeliveryDate: 'Expected delivery date',
+    notes: 'Notes',
+    submit: 'Create purchase order',
+    submitting: 'Creating...',
+    createError: 'Failed to create the purchase order. Please try again.',
+    alreadyExists: 'A purchase order already exists for this item.',
+    loadError: 'Failed to load the purchase order.',
+    notFound: 'No purchase order found for this item.'
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
@@ -206,14 +282,15 @@ export default {
     backordered: 'Backordered',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
-    adequate: 'Adequate'
+    adequate: 'Adequate',
+    submitted: 'Submitted'
   },
 
   // Trends
   trends: {
-    increasing: 'increasing',
-    stable: 'stable',
-    decreasing: 'decreasing'
+    increasing: 'Increasing',
+    stable: 'Stable',
+    decreasing: 'Decreasing'
   },
 
   // Priority
